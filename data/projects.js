@@ -1,4 +1,56 @@
 export const projectList = [
+  {
+  title: "SiteForge",
+  slug: "siteforge",
+  description: "An AI-powered website builder that generates complete websites from natural language prompts using LLMs.",
+
+  longDescription: "SiteForge is a full-stack AI-powered website builder built using the MERN stack. It allows users to generate websites by simply describing their requirements in natural language. Integrated with the OpenRouter API, the platform uses Large Language Models (LLMs) to generate website code dynamically. It features a secure authentication system, backend API integration, and sandbox-based execution to safely generate, run, and preview websites in real time.",
+
+  image: "/images/siteforge.webp",
+
+  github: "https://github.com/YUVRAJSINGH3112/SiteForge.git",
+
+  live: "https://siteforge-client.onrender.com/",
+
+  tags: [
+    "MERN Stack",
+    "AI/GenAI",
+    "OpenRouter API",
+    "LLM Integration",
+    "React.js",
+    "Node.js",
+    "MongoDB",
+    "Express.js",
+    "Sandbox Execution",
+    "JWT Authentication"
+  ],
+
+  features: [
+    "AI-powered website generation using natural language prompts",
+    "OpenRouter API integration for intelligent code generation",
+    "Dynamic website generation based on user requirements",
+    "Sandbox-based website execution and live preview",
+    "Secure user authentication using JWT",
+    "Full-stack architecture with React.js and Node.js",
+    "REST API integration between frontend and backend",
+    "MongoDB database integration for application data"
+  ],
+
+  functionality: [
+    "Accepts natural language prompts from users",
+    "Sends user requirements to the backend through REST APIs",
+    "Backend communicates with OpenRouter API to generate website code",
+    "Processes AI-generated code and prepares it for sandbox execution",
+    "Runs generated websites in an isolated sandbox environment",
+    "Provides users with a live preview of generated websites",
+    "Handles user registration and login using JWT authentication",
+    "Stores and manages application data using MongoDB and Mongoose",
+    "Connects frontend, backend, database, and AI services into one workflow"
+  ],
+
+  isFeatured: true,
+  type: "personal"
+},
 {
   title: "AlertX",
   slug: "alertx",
