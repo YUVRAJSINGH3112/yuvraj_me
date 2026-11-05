@@ -6,7 +6,7 @@ export const projectList = [
 
   longDescription: "SiteForge is a full-stack AI-powered website builder built using the MERN stack. It allows users to generate websites by simply describing their requirements in natural language. Integrated with the OpenRouter API, the platform uses Large Language Models (LLMs) to generate website code dynamically. It features a secure authentication system, backend API integration, and sandbox-based execution to safely generate, run, and preview websites in real time.",
 
-  image: "/images/siteforge.webp",
+  image: "/images/siteforge.jpeg",
 
   github: "https://github.com/YUVRAJSINGH3112/SiteForge.git",
 
