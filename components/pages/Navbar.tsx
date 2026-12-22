@@ -1,7 +1,6 @@
 "use client"
 import Link from "next/link"
 import { useState } from "react"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ThemeToggleButton } from "@/components/ui/ThemeToggleButton"
 import { Menu, X, Home, BriefcaseBusiness, Contact2, Code } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -30,12 +29,15 @@ export default function Navbar() {
     p-3
   ">
     
-          <Link href="/">
-        <Avatar className="h-10 w-10 ring-1 ring-white/10">
-          <AvatarImage src="/images/avatar.png" alt="Avatar" />
-          <AvatarFallback>YS</AvatarFallback>
-        </Avatar>
-      </Link>
+<Link
+  href="/"
+  aria-label="Go to homepage"
+  className="ys-logo relative grid h-10 w-10 shrink-0
+  place-items-center rounded-full transition-all duration-300
+  hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+>
+  <span className="ys-logo-text">YS</span>
+</Link>
 
       <div className="flex items-center gap-3">
 

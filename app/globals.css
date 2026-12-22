@@ -148,6 +148,48 @@ html{
 }
 
 @layer utilities {
+  .ys-logo {
+    color: #262626;
+
+    border: 1px solid rgb(0 0 0 / 10%);
+
+    background: linear-gradient(
+      145deg,
+      #fafafa,
+      #e5e5e5
+    );
+
+    box-shadow:
+      inset 1px 1px 2px rgb(255 255 255 / 90%),
+      inset -1px -2px 3px rgb(0 0 0 / 6%),
+      0 2px 4px rgb(0 0 0 / 10%);
+  }
+
+  .ys-logo-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -1.2px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .dark .ys-logo {
+    color: #ededed;
+
+    border-color: rgb(255 255 255 / 9%);
+
+    background: linear-gradient(
+      145deg,
+      #262626,
+      #141414
+    );
+
+    box-shadow:
+      inset 1px 1px 2px rgb(255 255 255 / 7%),
+      inset -1px -2px 3px rgb(0 0 0 / 25%),
+      0 2px 4px rgb(0 0 0 / 20%);
+  }
   .page-shell {
     @apply relative min-h-screen bg-background;
   }

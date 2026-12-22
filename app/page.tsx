@@ -10,12 +10,16 @@ import Coding from "@/components/pages/Coding"
 import Footer from "@/components/pages/Footer"
 import Hero from "@/components/pages/Hero"
 import Others from "@/components/pages/Others";
+import ExperienceSection from "@/components/pages/Experience";
+import TechStack from "@/components/pages/TechStack";
 export default function page() {
   return (
     <div className="h-full bg-background">
       <Navbar/>
       <div className="p-4 pt-20 lg:px-90">
          <Hero/>
+         <ExperienceSection/>
+         <TechStack/>
          <Projects/>
          <Others/>
          <Contact/>
