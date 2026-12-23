@@ -63,23 +63,59 @@ const technologiesByProject: Record<string, Technology[]> = {
   ],
 };
 
-export default function ProjectTechnologies({ slug }: { slug: string }) {
+export default function ProjectTechnologies({
+  slug,
+}: {
+  slug: string;
+}) {
   const technologies = technologiesByProject[slug] ?? [];
 
   if (!technologies.length) return null;
 
   return (
     <div className="px-6 pb-2">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <p
+        className="
+          mb-2 text-xs font-semibold uppercase
+          tracking-wider text-muted-foreground
+        "
+      >
         Technologies used
       </p>
-      <div className="flex items-center gap-3" aria-label="Technologies used">
+
+      <div
+        className="flex flex-wrap items-center gap-2"
+        aria-label="Technologies used"
+      >
         {technologies.map((technology) => {
           const Icon = technology.icon;
 
           return (
-            <span key={technology.name} title={technology.name} aria-label={technology.name}>
-              <Icon className={`size-5 ${technology.color}`} aria-hidden="true" />
+            <span
+              key={technology.name}
+              title={technology.name}
+              aria-label={technology.name}
+              className="
+                group/tech flex size-9
+                items-center justify-center
+                rounded-md border border-border
+                bg-background/50
+                transition-all duration-300
+                hover:-translate-y-1
+                hover:border-chart-2/50
+                hover:bg-chart-2/10
+                hover:shadow-md hover:shadow-chart-3/10
+                motion-reduce:transform-none
+              "
+            >
+              <Icon
+                className={`
+                  size-5 ${technology.color}
+                  transition-transform duration-300
+                  group-hover/tech:scale-110
+                `}
+                aria-hidden="true"
+              />
             </span>
           );
         })}
