@@ -13,7 +13,7 @@ export const educations: Education[] = [
     id: 1,
     institution: "BBDNIIT",
     degree: "B.Tech in Computer Science and Engineering",
-    logo: "/education/bbdniit.png",
+    logo: "/experience/bbdniit.png",
     duration: "2023 - 2027",
     location: "Lucknow, India",
     description: [
@@ -25,7 +25,7 @@ export const educations: Education[] = [
     id: 2,
     institution: "Modern Academy",
     degree: "Class XII - ISC",
-    logo: "/education/modern-academy.png",
+    logo: "/experience/modern-academy.png",
     duration: "2023",
     location: "Lucknow, India",
     description: [
@@ -36,7 +36,7 @@ export const educations: Education[] = [
     id: 3,
     institution: "Modern Academy",
     degree: "Class X - ICSE",
-    logo: "/education/modern-academy.png",
+    logo: "/experience/modern-academy.png",
     duration: "2021",
     location: "Lucknow, India",
     description: [

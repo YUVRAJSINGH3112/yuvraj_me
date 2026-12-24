@@ -33,25 +33,6 @@ export const experiences: Experience[] = [
   },
   {
     id: 2,
-    company: "Even Great Solutions",
-    role: "Software Engineer",
-    logo: "/experience/even-great.png",
-    duration: "Jun 2025 - Present",
-    location: "Hybrid",
-    technologies: [
-      "React",
-      "Node.js",
-      "TypeScript",
-      "MongoDB",
-    ],
-    description: [
-      "Developing scalable full-stack web applications.",
-      "Building REST APIs and database integrations.",
-      "Working on real-world software development projects.",
-    ],
-  },
-  {
-    id: 3,
     company: "Unessa Foundation",
     role: "Full Stack Developer Intern",
     logo: "/experience/unessa.png",

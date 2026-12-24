@@ -6,7 +6,7 @@ const certificates = [
     date: "June 2026",
     image: "/certificates/google-ai-essentials.jpg",
     credentialLink: "#",
-    credId:"8C695D3E6B01",
+    credId: "8C695D3E6B01",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ const certificates = [
     date: "2025",
     image: "/certificates/bharat-intern.jpg",
     credentialLink: "#",
-    credId:"2CDF17CE3E1C",
+    credId: "2CDF17CE3E1C",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ const certificates = [
     date: "2025",
     image: "/certificates/python.jpg",
     credentialLink: "#",
-    credId:"57D750C620AF",
+    credId: "57D750C620AF",
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ const certificates = [
     date: "2024",
     image: "/certificates/javascript.jpg",
     credentialLink: "#",
-    credId:"465A4112084C",
+    credId: "465A4112084C",
   },
   {
     id: 5,
@@ -42,7 +42,25 @@ const certificates = [
     date: "2024",
     image: "/certificates/javascript.jpg",
     credentialLink: "#",
-    credId:"465A4112084C",
+    credId: "465A4112084C",
+  },
+    {
+    id: 6,
+    title: "Information Security Training",
+    issuer: "Udemy",
+    date: "December 2026",
+    image: "/certificates/information-security.jpg",
+    credentialLink: "#",
+    credId: "Pending",
+  },
+  {
+    id: 7,
+    title: "Data Security Fundamentals",
+    issuer: "Udemy",
+    date: "December 2026",
+    image: "/certificates/data-security.jpg",
+    credentialLink: "#",
+    credId: "Pending",
   },
 ];
 

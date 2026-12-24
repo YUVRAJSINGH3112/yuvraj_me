@@ -11,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import Image from "next/image";
 
 export default function Navbar() {
 
@@ -32,11 +33,26 @@ export default function Navbar() {
 <Link
   href="/"
   aria-label="Go to homepage"
-  className="ys-logo relative grid h-10 w-10 shrink-0
-  place-items-center rounded-full transition-all duration-300
-  hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+  className="
+    group relative grid size-10 shrink-0
+    place-items-center rounded-lg
+    transition-all duration-300
+    hover:bg-chart-2/5
+    active:scale-95
+  "
 >
-  <span className="ys-logo-text">YS</span>
+  <Image
+    src="/images/ys-logo.svg"
+    alt="Yuvraj Singh Logo"
+    width={40}
+    height={40}
+    priority
+    className="
+      object-contain
+      transition-transform duration-300
+      group-hover:scale-110
+    "
+  />
 </Link>
 
       <div className="flex items-center gap-3">
