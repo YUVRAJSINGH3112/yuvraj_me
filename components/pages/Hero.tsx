@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-
 import {
   MapPin,
   Send,
@@ -16,14 +14,11 @@ import { Button } from "../ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-import SystemArchitecture from "../hero/SystemArchitecture";
+import { HeroParticleAnchor } from "../hero/particles/ParticleAnchor";
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-
   return (
     <section
-      ref={heroRef}
       id="hero"
       className="hero relative mt-10 sm:mt-14"
     >
@@ -224,8 +219,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Interactive architecture */}
-        <SystemArchitecture heroRef={heroRef} />
+        {/* Shared particle scene anchor */}
+        <HeroParticleAnchor />
       </div>
 
       {/* Hero footer */}

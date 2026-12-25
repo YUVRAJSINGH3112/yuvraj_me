@@ -9,6 +9,8 @@ import Contact from "@/components/pages/Contact"
 import Coding from "@/components/pages/Coding"
 import Footer from "@/components/pages/Footer"
 import Hero from "@/components/pages/Hero"
+import About from "@/components/pages/About"
+import ParticleExperience from "@/components/hero/particles/ParticleExperience"
 import Others from "@/components/pages/Others";
 import ExperienceSection from "@/components/pages/Experience";
 import TechStack from "@/components/pages/TechStack";
@@ -17,7 +19,10 @@ export default function page() {
     <div className="h-full bg-background">
       <Navbar/>
       <div className="p-4 pt-20 lg:px-90">
-         <Hero/>
+         <ParticleExperience>
+           <Hero/>
+           <About/>
+         </ParticleExperience>
          <ExperienceSection/>
          <TechStack/>
          <Projects/>

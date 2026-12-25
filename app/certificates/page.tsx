@@ -20,7 +20,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useRef } from "react";
 import type { MouseEvent } from "react";
 
@@ -296,7 +297,7 @@ function CertificateCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
 
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   const handleMouseMove = (
     event: MouseEvent<HTMLDivElement>
@@ -345,10 +346,11 @@ function CertificateCard({
           ? false
           : { opacity: 0, y: 20 }
       }
-      whileInView={{ opacity: 1, y: 0 }}
+      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{
-        duration: 0.4,
+        duration: reduceMotion ? 0 : 0.4,
         delay: reduceMotion ? 0 : (index % 2) * 0.1,
       }}
       className="h-full min-w-0"

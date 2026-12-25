@@ -17,7 +17,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { MouseEvent } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const journeyLinks = [
   {
@@ -342,7 +343,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
 
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   const handleMouseMove = (
     event: MouseEvent<HTMLDivElement>
@@ -387,9 +388,10 @@ function JourneyCard({ item }: { item: JourneyItem }) {
           ? false
           : { opacity: 0, y: 15 }
       }
-      whileInView={{ opacity: 1, y: 0 }}
+      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: reduceMotion ? 0 : 0.35 }}
       className="h-full min-w-0"
     >
       <Link
