@@ -1,18 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import SkillsExplorer from "@/components/skills/SkillsExplorer";
 
-export const metadata: Metadata = {
-  title: "Skills",
-  description:
-    "Explore my technical toolkit across AI engineering, frontend, backend, databases and cloud infrastructure.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/skills");
 
 export default function SkillsPage() {
   return (
-    <main
+    <main id="main-content"
       className="
         mx-auto w-full max-w-3xl
         px-4 pb-16 pt-12 sm:px-6

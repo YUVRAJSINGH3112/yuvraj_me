@@ -64,7 +64,7 @@ export function PortraitParticleAnchor() {
   return (
     <div data-particle-anchor="portrait" className="relative grid aspect-square w-full max-w-[21.25rem] place-items-center">
       {!ready && (
-        <Image src={PROFILE_IMAGE} alt="Illustrated portrait of Yuvraj Singh" width={1024} height={1024} className="size-full rounded-full object-contain" />
+        <Image src={PROFILE_IMAGE} alt="Illustrated portrait of Yuvraj Singh" width={1024} height={1024} sizes="(max-width: 380px) calc(100vw - 2rem), 340px" className="size-full rounded-full object-contain" />
       )}
     </div>
   );

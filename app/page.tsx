@@ -1,12 +1,12 @@
-export const metadata = {
-  title: "Home | Yuvraj Portfolio",
-};
+import { staticPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/seo/StructuredData";
+
+export const metadata = staticPageMetadata("/");
 
 import Navbar from "@/components/pages/Navbar"
 import Projects from "@/components/pages/Projects"
 import Quote from "@/components/pages/Quote";
 import Contact from "@/components/pages/Contact"
-import Coding from "@/components/pages/Coding"
 import Footer from "@/components/pages/Footer"
 import Hero from "@/components/pages/Hero"
 import About from "@/components/pages/About"
@@ -18,7 +18,8 @@ export default function page() {
   return (
     <div className="h-full bg-background">
       <Navbar/>
-      <div className="p-4 pt-20 lg:px-90">
+      <StructuredData />
+      <main id="main-content" className="p-4 pt-20 lg:px-90">
          <ParticleExperience>
            <Hero/>
            <About/>
@@ -30,7 +31,7 @@ export default function page() {
          <Contact/>
          <Quote/>
          <Footer/>
-      </div>
+      </main>
     </div>
   )
 }

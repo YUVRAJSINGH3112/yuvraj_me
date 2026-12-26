@@ -28,6 +28,7 @@ export default function ParticleExperience({ children }: { children: ReactNode }
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [active, setActive] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
   const reduce = usePrefersReducedMotion();
 
   const onFailure = useCallback((error?: unknown) => {
@@ -42,6 +43,7 @@ export default function ParticleExperience({ children }: { children: ReactNode }
     const update = () => setActive(visible && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) setHasEntered(true);
       update();
     });
     observer.observe(stage.current);
@@ -52,7 +54,7 @@ export default function ParticleExperience({ children }: { children: ReactNode }
     };
   }, []);
 
-  const showCanvas = !reduce && !failed;
+  const showCanvas = hasEntered && !reduce && !failed;
 
   return (
     <ParticleReadyContext.Provider value={showCanvas && ready}>

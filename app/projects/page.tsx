@@ -1,6 +1,7 @@
-export const metadata = {
-  title: "Projects",
-};
+import { staticPageMetadata } from "@/lib/seo";
+import ProjectVisual from "@/components/pages/ProjectVisual";
+
+export const metadata = staticPageMetadata("/projects");
 
 
 import Navbar from "@/components/pages/Navbar"
@@ -24,11 +25,11 @@ import Link from "next/link"
 
 export default function () {
   return (
-    <section className="h-full lg:px-90">
+    <div className="h-full lg:px-90">
       <Navbar />
-      <div className="px-4 mt-6 pt-18">
-        <h4 className="text-muted-foreground font-bold leading-none">Featured</h4>
-        <h2 className="text-3xl font-extrabold leading-tight">PROJECTS</h2>
+      <main id="main-content" className="px-4 mt-6 pt-18">
+        <p className="text-muted-foreground font-bold leading-none">Featured</p>
+        <h1 className="text-3xl font-extrabold leading-tight">PROJECTS</h1>
         <ProjectTab />
         <div className=" my-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
           {
@@ -37,14 +38,15 @@ export default function () {
                 <Card className="mx-auto w-full max-w-sm pt-0 mt-4 flex flex-col h-full" key={idx}>
                 
                               <div className="relative aspect-video">
-                                <Image
+                                {project.image ? <Image
                                   src={project.image}
-                                  alt={project.title}
+                                  alt={`${project.title} project preview`}
                                   fill
+                                  sizes="(max-width: 767px) calc(100vw - 2rem), 384px"
                                   className="object-cover
                                   hover:scale-[1.05]
                                   transition-all duration-500 "
-                                />
+                                /> : <div className="absolute inset-0 grid place-items-center p-4"><ProjectVisual slug={project.slug} title={project.title} /></div>}
                 
                               </div>
                 
@@ -53,7 +55,7 @@ export default function () {
                                   <Badge variant="secondary" className='bg-blue-400 border border-neutral-400'>{project.type}</Badge>
                                 </CardAction>
                 
-                                <CardTitle className="text-xl font-extrabold">
+                                <CardTitle role="heading" aria-level={2} className="text-xl font-extrabold">
                                   {project.title}
                                 </CardTitle>
                 
@@ -66,7 +68,7 @@ export default function () {
                 
                               <CardFooter className="mt-auto">
                                 <Button asChild className="w-full text-md py-4">
-                                  <Link href={`/projects/${project.slug}`}> View Details<ArrowRight /></Link>
+                                  <Link href={`/projects/${project.slug}`} aria-label={`View details about ${project.title}`}> View Details<ArrowRight /></Link>
                                 </Button>
                               </CardFooter>
                 
@@ -75,7 +77,7 @@ export default function () {
             })
           }
         </div>
-      </div>
-    </section>
+      </main>
+    </div>
   )
 }

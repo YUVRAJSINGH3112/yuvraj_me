@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yuvraj Singh Portfolio
 
-## Getting Started
+Next.js App Router portfolio for Yuvraj Singh, AI Engineer & Software Developer.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. To check production output, run `npm run build` and then `npm run start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The Hanken Grotesk Latin variable font is self-hosted under its original SIL Open Font License in `app/fonts`. This keeps the original typography and removes Google Fonts requests during builds.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Netlify deployment and SEO
 
-## Learn More
+Netlify automatically uses its Next.js adapter with the build configuration in `netlify.toml`.
 
-To learn more about Next.js, take a look at the following resources:
+- Canonical origin: https://yuvraj-site.netlify.app
+- Sitemap: https://yuvraj-site.netlify.app/sitemap.xml
+- Robots: https://yuvraj-site.netlify.app/robots.txt
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If the primary domain changes, set `SITE_URL` to the new HTTPS origin in the Netlify build environment and redeploy. Do not set it to a temporary deploy URL. Production pages are indexable. Netlify deploy previews and branch deploys use noindex metadata and continue to reference the production canonicals.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Google Search Console
 
-## Deploy on Vercel
+1. Add a URL-prefix property for `https://yuvraj-site.netlify.app/`.
+2. Choose the HTML tag verification method, and copy only the value from the tag's content attribute.
+3. Add a Netlify build environment variable named `GOOGLE_SITE_VERIFICATION` with that value and redeploy.
+4. Verify ownership in Search Console, then submit `sitemap.xml`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Maintaining metadata
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Edit `lib/seo.ts` to update static page metadata and register new public page paths. The sitemap derives its static paths from the same registry.
+- Edit `data/projects.js` to update project titles, descriptions, images and slugs. Project routes, metadata and sitemap entries derive from this list.
+- Update `data/profile.ts` and the portfolio itself whenever verified professional identity or profile URLs change.
+
+After deployment, inspect the home page and representative project pages in Search Console and use Google's URL Inspection tool to confirm the intended canonical and indexing status.

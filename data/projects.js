@@ -8,7 +8,7 @@ export const projectList = [
 
   image: "/images/siteforge.jpeg",
 
-  github: "https://github.com/YUVRAJSINGH3112/SiteForge.git",
+  github: "https://github.com/YUVRAJSINGH3112/SiteForge",
 
   live: "https://siteforge-client.onrender.com/",
 
@@ -56,7 +56,7 @@ export const projectList = [
   slug: "alertx",
   description: "A real-time accident detection system that automatically notifies nearby hospitals and police with live location.",
   longDescription: "AlertX is a real-time AI-powered accident detection and emergency response platform that leverages mobile accelerometer data to automatically identify crash incidents and instantly notify nearby emergency services. Built with a WebSocket-based architecture, the system ensures ultra-fast communication by transmitting the user's live location to hospitals and police authorities within a 10km radius, enabling rapid intervention and reducing response time in critical situations. AlertX continuously monitors a user's motion using device sensors such as the accelerometer to detect sudden impacts or abnormal movement patterns that may indicate an accident. Upon detection, the system triggers an automated emergency workflow that sends real-time alerts to nearby authorities through a WebSocket-based infrastructure. The platform includes dual dashboards—one for users and another for emergency responders—allowing seamless tracking, live location visualization, and instant action. By combining sensor intelligence, geolocation, and real-time communication, AlertX aims to create a faster and more reliable emergency response ecosystem.",  
-  image: "/images/Alertx.webp",
+  image: "/images/AlertX.webp",
   github: "https://github.com/YUVRAJSINGH3112/accident-detection",
   live: "https://alertx.vercel.app",
   tags: [
@@ -99,10 +99,10 @@ export const projectList = [
   longDescription:
     "FoodEase is a full-stack cloud-native food ordering platform inspired by modern food delivery applications. It enables users to browse restaurants, explore menus, place orders, and manage their profiles through a responsive and intuitive interface. The platform is built using a scalable microservice-ready architecture and deployed entirely on AWS cloud infrastructure to ensure high availability, reliability, and seamless performance. The application leverages Amazon EC2 for backend hosting, Amazon S3 for frontend hosting, Nginx as a reverse proxy, PM2 for process management, MongoDB Atlas for cloud database management, and GitHub Actions for automated CI/CD deployment. FoodEase incorporates JWT-based authentication, role-based access control, secure REST APIs, and optimized cloud deployment practices, making it production-ready and capable of handling large-scale traffic efficiently.",
   
-  image: "/images/FoodEase.webp",
+  image: null,
   
-  github: "https://github.com/YUVRAJSINGH3112/foodease",
-  live: "https://foodease.yourdomain.com",
+  github: "",
+  live: "",
 
   tags: [
     "AWS",
@@ -174,7 +174,7 @@ export const projectList = [
   longDescription: "Voxera is a next-generation AI platform designed to simplify the creation of intelligent chatbots and voice agents. It eliminates the complexity of building bots from scratch by providing a plug-and-play solution where developers can deploy powerful AI agents with minimal setup. Voxera supports agentic AI bots capable of performing tool-based actions and RAG-powered bots that leverage custom knowledge bases for context-aware responses. The platform integrates both chatbots and voicebots into a unified system, allowing seamless management through a centralized dashboard. With features like one-click AI model switching, multi-bot management, and real-time analytics, Voxera reduces development time and infrastructure overhead. It also addresses the limitations of traditional IVR systems by introducing agentic voicebots that can handle peak loads efficiently, ensuring a smooth and scalable user experience. Powered by modern AI technologies, Voxera aims to make advanced conversational AI accessible, scalable, and easy to integrate into any application.",
 
   image: "/images/Voxera.png",
-  github: "ttps://github.com/YUVRAJSINGH3112/voxera-frontend",
+  github: "",
   live: "https://splendorous-blancmange-eaa8bd.netlify.app/",
 
   tags: [
@@ -225,8 +225,8 @@ export const projectList = [
   longDescription: "Developer Portfolio is a fully responsive and visually engaging personal website designed to showcase projects, technical skills, and achievements in a modern and interactive way. Built with a focus on clean UI/UX and performance, the portfolio features a futuristic glassmorphism design with smooth animations and dynamic components. It serves as a centralized platform for presenting work, including detailed project pages, live demos, and GitHub integrations. The portfolio is optimized for all devices, ensuring a seamless experience across desktop and mobile. With reusable components, modular architecture, and scalable design, it allows easy updates and customization. The goal of this project is to create a strong personal brand presence while demonstrating frontend development expertise and design sensibility.",
 
   image: "/images/avatar.png",
-  github: "",
-  live: "",
+  github: "https://github.com/YUVRAJSINGH3112/yuvraj_me",
+  live: "https://yuvraj-site.netlify.app/",
 
   tags: [
     "Frontend",

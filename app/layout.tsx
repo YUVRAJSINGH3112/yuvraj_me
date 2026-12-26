@@ -1,33 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+import { siteMetadata } from "@/lib/seo";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-// import PageTransition from "@/components/PageTransition";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const hanken = localFont({
+  src: "./fonts/hanken-grotesk-latin.woff2",
+  weight: "400 700",
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
-export const metadata = {
-  title: {
-    default: "Yuvraj Portfolio",
-    template: "%s | Yuvraj Portfolio",
-  },
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,
@@ -39,6 +25,8 @@ export default function RootLayout({
       <body
         className={hanken.className}
       >
+        <noscript><style>{'[data-seo-reveal] { opacity: 1 !important; transform: none !important; }'}</style></noscript>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:p-3 focus:text-foreground">Skip to main content</a>
         <ThemeProvider attribute="class">
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </ThemeProvider>

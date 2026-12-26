@@ -1,5 +1,3 @@
-"use client";
-
 import {
   MapPin,
   Send,
@@ -12,6 +10,7 @@ import {
 
 import { Button } from "../ui/button";
 import Link from "next/link";
+import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
 import { HeroParticleAnchor } from "../hero/particles/ParticleAnchor";
@@ -158,7 +157,7 @@ export default function Hero() {
           {/* Social links */}
           <div className="socials pointer-events-auto mt-5 flex gap-3">
             <a
-              href="https://www.linkedin.com/in/your-username"
+              href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -177,11 +176,9 @@ export default function Hero() {
               <Linkedin size={18} />
             </a>
 
-            <a
-              href="https://www.instagram.com/your-username"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
+            <span
+              role="img"
+              aria-label="Instagram profile unavailable"
               className={cn(
                 "rounded-full border border-border p-2.5",
                 "text-muted-foreground",
@@ -195,10 +192,10 @@ export default function Hero() {
               )}
             >
               <Instagram size={18} />
-            </a>
+            </span>
 
             <a
-              href="https://github.com/your-username"
+              href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"

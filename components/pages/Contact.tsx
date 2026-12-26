@@ -26,9 +26,9 @@ export default function Contact() {
     <section className="my-10">
       {/* Section heading */}
       <div className="mt-10 mb-6">
-        <h4 className="leading-none text-muted-foreground">
+        <p className="leading-none text-muted-foreground">
           Get in
-        </h4>
+        </p>
 
         <h2 className="flex items-center gap-2 text-3xl font-extrabold leading-tight">
           <Mail className="size-6 text-chart-3 dark:text-chart-1" />
@@ -64,7 +64,7 @@ export default function Contact() {
           />
 
           <CardHeader>
-            <CardTitle className="text-xl font-extrabold">
+            <CardTitle role="heading" aria-level={3} className="text-xl font-extrabold">
               CONTACT ME
             </CardTitle>
 
@@ -150,7 +150,7 @@ export default function Contact() {
           />
 
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xl font-extrabold">
+            <CardTitle role="heading" aria-level={3} className="flex items-center gap-2 text-xl font-extrabold">
               <Handshake
                 size={20}
                 className="shrink-0 text-chart-3 dark:text-chart-1"

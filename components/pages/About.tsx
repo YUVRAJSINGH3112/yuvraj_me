@@ -74,7 +74,7 @@ function BentoCard({ children, wide = false, className, reduceMotion }: {
   reduceMotion: boolean;
 }) {
   return (
-    <motion.article data-about-card className={cn("min-w-0", wide && "col-span-full")} variants={reduceMotion ? staticCardVariants : cardVariants}>
+    <motion.article data-seo-reveal data-about-card className={cn("min-w-0", wide && "col-span-full")} variants={reduceMotion ? staticCardVariants : cardVariants}>
       <SpotlightCard className={cn(
         "flex h-full min-w-0 flex-col p-3 @min-[42rem]/about:p-3.5",
         "motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none",

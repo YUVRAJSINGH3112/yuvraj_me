@@ -128,6 +128,11 @@ export default function Navbar() {
         bg-background/70 backdrop-blur-xl
       "
     >
+      <noscript>
+        <div className="flex flex-wrap gap-3 bg-background p-3">
+          {navLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
+        </div>
+      </noscript>
       <div
         className="
           flex items-center justify-between
@@ -170,7 +175,7 @@ export default function Navbar() {
               type="button"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
-              aria-controls="bento-navigation"
+              aria-controls={isOpen ? "bento-navigation" : undefined}
               onClick={() => setIsOpen(!isOpen)}
               className={`
                 grid size-10 cursor-pointer

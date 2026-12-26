@@ -40,7 +40,7 @@ const journeyLinks = [
     type: "achievements",
   },
   {
-    href: "/photo-gallery",
+    href: "/coding-stats",
     title: "Coding Profiles",
     description:
       "Competitive programming, problem-solving consistency, and public profiles.",
@@ -383,6 +383,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
 
   return (
     <motion.div
+      data-seo-reveal
       initial={
         reduceMotion
           ? false
@@ -480,7 +481,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
               {item.meta}
             </p>
 
-            <CardTitle
+            <CardTitle role="heading" aria-level={3}
               className="
                 mt-1 text-xl font-bold tracking-tight
                 transition-colors duration-300
@@ -533,9 +534,9 @@ export default function Others() {
 
       {/* Section heading */}
       <div className="mb-6">
-        <h4 className="leading-none text-muted-foreground">
+        <p className="leading-none text-muted-foreground">
           Beyond projects
-        </h4>
+        </p>
 
         <h2 className="mt-2 flex items-center gap-2 text-2xl font-bold">
           <Route className="size-6 text-chart-3 dark:text-chart-1" />

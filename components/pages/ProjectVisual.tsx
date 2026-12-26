@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 
 interface ProjectVisualProps {
   slug: string;
@@ -18,6 +19,9 @@ export default function ProjectVisual({
   title,
 }: ProjectVisualProps) {
   const reduceMotion = useReducedMotion();
+  const visualRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(visualRef);
+  const active = isInView && !reduceMotion;
 
   const renderVisual = () => {
     switch (slug.toLowerCase()) {
@@ -81,14 +85,10 @@ export default function ProjectVisual({
               width="62" height="15"
               rx="3"
               fill="var(--chart-2)"
-              animate={
-                reduceMotion
-                  ? undefined
-                  : { opacity: [0.4, 0.9, 0.4] }
-              }
+              animate={active ? { opacity: [0.4, 0.9, 0.4] } : { opacity: 1 }}
               transition={{
-                duration: 2,
-                repeat: Infinity,
+                duration: active ? 2 : 0,
+                repeat: active ? Infinity : 0,
               }}
             />
           </g>
@@ -120,29 +120,20 @@ export default function ProjectVisual({
               fill="none"
               stroke="var(--chart-2)"
               animate={
-                reduceMotion
-                  ? undefined
-                  : {
-                      r: [12, 30],
-                      opacity: [0.8, 0],
-                    }
+                active ? { r: [12, 30], opacity: [0.8, 0] } : { r: 15, opacity: 1 }
               }
               transition={{
-                duration: 2,
-                repeat: Infinity,
+                duration: active ? 2 : 0,
+                repeat: active ? Infinity : 0,
               }}
             />
 
             {/* Location pin */}
             <motion.g
-              animate={
-                reduceMotion
-                  ? undefined
-                  : { y: [0, -5, 0] }
-              }
+              animate={active ? { y: [0, -5, 0] } : { y: 0 }}
               transition={{
-                duration: 2.5,
-                repeat: Infinity,
+                duration: active ? 2.5 : 0,
+                repeat: active ? Infinity : 0,
                 ease: "easeInOut",
               }}
             >
@@ -188,14 +179,10 @@ export default function ProjectVisual({
                   stroke="var(--chart-2)"
                   strokeWidth="1.5"
                   strokeDasharray="4 5"
-                  animate={
-                    reduceMotion
-                      ? undefined
-                      : { strokeDashoffset: [0, -18] }
-                  }
+                  animate={active ? { strokeDashoffset: [0, -18] } : { strokeDashoffset: 0 }}
                   transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
+                    duration: active ? 1.5 : 0,
+                    repeat: active ? Infinity : 0,
                     ease: "linear",
                   }}
                 />
@@ -247,15 +234,11 @@ export default function ProjectVisual({
                   transformOrigin: "center",
                   transformBox: "fill-box",
                 }}
-                animate={
-                  reduceMotion
-                    ? undefined
-                    : { scaleY: [0.6, 1.3, 0.6] }
-                }
+                animate={active ? { scaleY: [0.6, 1.3, 0.6] } : { scaleY: 1 }}
                 transition={{
-                  duration: 0.8 + (index % 5) * 0.2,
-                  delay: index * 0.06,
-                  repeat: Infinity,
+                  duration: active ? 0.8 + (index % 5) * 0.2 : 0,
+                  delay: active ? index * 0.06 : 0,
+                  repeat: active ? Infinity : 0,
                   ease: "easeInOut",
                 }}
               />
@@ -312,6 +295,7 @@ export default function ProjectVisual({
 
   return (
     <div
+      ref={visualRef}
       aria-hidden="true"
       className="
         relative w-full overflow-hidden

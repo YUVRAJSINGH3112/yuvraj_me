@@ -77,6 +77,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <motion.div
+      data-seo-reveal
       initial={
         reduceMotion
           ? false
@@ -228,7 +229,7 @@ function ProjectCard({ project }: { project: Project }) {
             </Badge>
           </CardAction>
 
-          <CardTitle
+          <CardTitle role="heading" aria-level={3}
             className="
               text-xl font-extrabold
               transition-colors duration-300
@@ -249,7 +250,7 @@ function ProjectCard({ project }: { project: Project }) {
         {/* Original Shadcn button */}
         <CardFooter className="mt-auto pt-4 pb-5">
           <Button asChild className="w-full text-md py-4">
-            <Link href={`/projects/${project.slug}`}>
+            <Link href={`/projects/${project.slug}`} aria-label={`View details about ${project.title}`}>
               View Details <ArrowRight />
             </Link>
           </Button>
@@ -268,9 +269,9 @@ export default function Projects() {
     <section className="h-full">
       {/* Section heading */}
       <div className="mt-6">
-        <h4 className="leading-none text-muted-foreground">
+        <p className="leading-none text-muted-foreground">
           Featured
-        </h4>
+        </p>
 
         <h2 className="mt-2 flex items-center gap-2 text-2xl font-bold">
           <FolderKanban

@@ -116,6 +116,7 @@ export default function SkillsExplorer() {
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {stats.map((stat, index) => (
             <motion.div
+              data-seo-reveal
               key={stat.label}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}

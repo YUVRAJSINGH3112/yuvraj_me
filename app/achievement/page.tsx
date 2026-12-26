@@ -17,9 +17,9 @@ import {
 
 import Link from "next/link";
 
-export const metadata = {
-  title: "Achievements",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/achievement");
 
 const achievements = [
   {
@@ -718,7 +718,7 @@ export default function Achievements() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main
+      <main id="main-content"
         className="
           mx-auto w-full max-w-3xl
           px-4 pb-16 pt-24

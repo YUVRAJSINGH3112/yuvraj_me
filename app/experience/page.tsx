@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import ExperienceCard from "@/components/pages/ExperienceCard";
 import EducationSection from "@/components/pages/Education";
 import { experiences } from "@/data/experience";
 
-export const metadata: Metadata = {
-  title: "Work Experience",
-  description:
-    "My work experiences across different companies and roles.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/experience");
 
 export default function ExperiencePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-12 sm:px-6">
+    <main id="main-content" className="mx-auto w-full max-w-3xl px-4 pb-16 pt-12 sm:px-6">
 
       {/* Page Heading */}
       <header className="border-b border-border pb-8 text-center">

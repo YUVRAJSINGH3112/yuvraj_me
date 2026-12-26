@@ -5,7 +5,7 @@ const certificates = [
     issuer: "HackerRank",
     date: "June 2026",
     image: "/certificates/google-ai-essentials.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "8C695D3E6B01",
   },
   {
@@ -14,7 +14,7 @@ const certificates = [
     issuer: "HackerRank",
     date: "2025",
     image: "/certificates/bharat-intern.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "2CDF17CE3E1C",
   },
   {
@@ -23,7 +23,7 @@ const certificates = [
     issuer: "HackerRank",
     date: "2025",
     image: "/certificates/python.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "57D750C620AF",
   },
   {
@@ -32,7 +32,7 @@ const certificates = [
     issuer: "HackerRank",
     date: "2024",
     image: "/certificates/javascript.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "465A4112084C",
   },
   {
@@ -41,7 +41,7 @@ const certificates = [
     issuer: "HackerRank",
     date: "2024",
     image: "/certificates/javascript.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "465A4112084C",
   },
     {
@@ -50,7 +50,7 @@ const certificates = [
     issuer: "Udemy",
     date: "December 2026",
     image: "/certificates/information-security.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "Pending",
   },
   {
@@ -59,7 +59,7 @@ const certificates = [
     issuer: "Udemy",
     date: "December 2026",
     image: "/certificates/data-security.jpg",
-    credentialLink: "#",
+    credentialLink: "",
     credId: "Pending",
   },
 ];

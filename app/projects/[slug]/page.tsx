@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
+import ProjectVisual from "@/components/pages/ProjectVisual";
 import { Button } from "@/components/ui/button"
 import { CornerUpLeft, CornerUpRight } from "lucide-react"
 import Link from 'next/link'
@@ -6,6 +10,19 @@ import { projectList } from "@/data/projects"
 import { Github, Globe } from "lucide-react"
 import Navbar from "@/components/pages/Navbar"
 import { Badge } from "@/components/ui/badge"
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return projectList.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const { slug } = await params;
+    const project = projectList.find((item) => item.slug === slug);
+    if (!project) notFound();
+    return pageMetadata(`/projects/${slug}`, project.title, project.description, project.image);
+}
 
 export default async function Page({
     params,
@@ -17,23 +34,25 @@ export default async function Page({
     const project = projectList.find(p => p.slug === slug)
 
     if (!project) {
-        return <div>Project not found</div>
+        notFound()
     }
     return (
         <div className="bg-background">
             <Navbar />
-            <div className="min-h-screen px-4 pb-10 pt-24 lg:px-90 lg:pt-28">
+            <main id="main-content" className="min-h-screen px-4 pb-10 pt-24 lg:px-90 lg:pt-28">
                 <Button asChild variant="outline">
                     <Link href="/projects"><CornerUpLeft /> Back to projects</Link>
                 </Button>
                 <div className="my-10 flex flex-col gap-6">
                     <div className="relative mx-auto h-[220px] w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-secondary/40 sm:h-[300px] md:h-[360px]">
-                        <Image
+                        {project.image ? <Image
                             src={project.image}
-                            alt={project.title}
+                            alt={`${project.title} project preview`}
                             fill
+                            sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 2rem), (max-width: 1639px) calc(100vw - 45rem), 896px"
+                            preload
                             className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                        />
+                        /> : <div className="absolute inset-0 grid place-items-center p-6"><ProjectVisual slug={project.slug} title={project.title} /></div>}
                     </div>
 
                     <div className="mx-auto w-full max-w-4xl">
@@ -46,22 +65,18 @@ export default async function Page({
                     </div>
 
                     <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 sm:flex-row">
-                        <Button className="h-11 w-full px-6 sm:w-auto" >
-                            <Globe />
-                            Live Demo
+                        <Button asChild={Boolean(project.live)} disabled={!project.live} className="h-11 w-full px-6 sm:w-auto">
+                            {project.live ? <a href={project.live} target="_blank" rel="noopener noreferrer"><Globe /> Live Demo</a> : <><Globe /> Live Demo</>}
                         </Button>
-                        <Button asChild className="h-11 w-full px-6 sm:w-auto" variant="secondary">
-                            <a href={project.github} target="_blank" rel="noopener noreferrer">
-                                <Github />
-                                Source Code
-                            </a>
+                        <Button asChild={Boolean(project.github)} disabled={!project.github} className="h-11 w-full px-6 sm:w-auto" variant="secondary">
+                            {project.github ? <a href={project.github} target="_blank" rel="noopener noreferrer"><Github /> Source Code</a> : <><Github /> Source Code</>}
                         </Button>
                     </div>
                 </div>
 
                 <div className="mx-auto mb-10 flex w-full max-w-4xl flex-col gap-6">
                     <div>
-                        <h1 className="text-2xl font-bold mb-5">Tags:</h1>
+                        <h2 className="text-2xl font-bold mb-5">Tags:</h2>
                         <div className="tags flex flex-wrap gap-3">
                             {project.tags.map((tag, i) => {
                                 return (
@@ -77,7 +92,7 @@ export default async function Page({
                         </div>
                     </div>
                     <div>
-                        <h1 className="text-2xl font-bold mb-2">Features:</h1>
+                        <h2 className="text-2xl font-bold mb-2">Features:</h2>
                         <ul className="list-disc pl-5 space-y-1">
                             {project.features?.map((item, i) => (
                                 <li key={i}>{item}</li>
@@ -86,7 +101,7 @@ export default async function Page({
                     </div>
 
                     <div>
-                        <h1 className="text-2xl font-bold mb-2">Functionality:</h1>
+                        <h2 className="text-2xl font-bold mb-2">Functionality:</h2>
                         <ul className="list-disc pl-5 space-y-1">
                             {project.functionality?.map((item, i) => (
                                 <li key={i}>{item}</li>
@@ -96,10 +111,10 @@ export default async function Page({
                 </div>
                 <div className="w-full flex">
                     <Button asChild variant="outline" className="ml-auto">
-                        <Link href="/projects">Next project <CornerUpRight /></Link>
+                        <Link href={`/projects/${projectList[(projectList.indexOf(project) + 1) % projectList.length].slug}`}>Next project <CornerUpRight /></Link>
                     </Button>
                 </div>
-            </div>
+            </main>
         </div>
     )
 }

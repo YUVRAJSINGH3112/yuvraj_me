@@ -20,6 +20,7 @@ export default function SkillTile({
 
   return (
     <motion.div
+      data-seo-reveal
       layout
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
