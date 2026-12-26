@@ -6,44 +6,44 @@ export const siteUrl = new URL(
   process.env.SITE_URL || "https://yuvraj-site.netlify.app",
 ).origin;
 export const siteName = `${profile.name} Portfolio`;
-export const homeTitle = `${profile.name} | ${profile.role}`;
+export const homeTitle = `${profile.name} | ${profile.role} Portfolio`;
 export const siteDescription =
-  "Yuvraj Singh is an AI engineer and software developer in Lucknow, India, building agentic AI, RAG applications, scalable backends and full-stack systems.";
+  "Yuvraj Singh is an AI Engineer at Tranzita Systems and software developer in Lucknow, pursuing B.Tech CSE at BBDNIIT and building agentic AI and backend systems.";
 export const defaultSocialImage = {
   url: "/images/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Yuvraj Singh — AI Engineer & Software Developer",
+  alt: "Yuvraj Singh's AI engineering and software development portfolio",
 };
 
 export const pages = {
   "/": { title: homeTitle, description: siteDescription },
   "/projects": {
-    title: "Projects",
-    description: "Explore Yuvraj Singh's AI, backend and full-stack software projects, including autonomous agents, web applications and cloud-based systems.",
+    title: "AI, Backend & Full-Stack Projects",
+    description: "Explore Yuvraj Singh's software projects, from Voxera's agentic AI and RAG voice agents to SiteForge, AlertX and FoodEase's cloud backend.",
   },
   "/skills": {
-    title: "Technical Skills",
-    description: "Explore Yuvraj Singh's technical toolkit across AI engineering, programming languages, frontend, backend, databases and cloud infrastructure.",
+    title: "AI Engineering & Backend Developer Skills",
+    description: "Explore Yuvraj Singh's technical skills in agentic AI, RAG, Python, FastAPI, LangChain, LangGraph, Node.js, databases and cloud infrastructure.",
   },
   "/experience": {
-    title: "Work Experience & Education",
-    description: "Explore Yuvraj Singh's AI engineering and full-stack development experience, technologies, and computer science education.",
+    title: "Tranzita Systems Experience & BBDNIIT Education",
+    description: "Yuvraj Singh's AI engineering work at Tranzita Systems, full-stack internship at Unessa Foundation and B.Tech CSE studies at BBDNIIT, Lucknow (2023–2027).",
   },
   "/achievement": {
-    title: "Achievements",
+    title: "Technical Leadership & Achievements",
     description: "Discover Yuvraj Singh's technical leadership, hackathon participation, developer community workshops and freelance project achievements.",
   },
   "/certificates": {
-    title: "Certifications",
+    title: "Software Engineering Certifications",
     description: "Browse Yuvraj Singh's portfolio of programming, software engineering and information security certifications.",
   },
   "/contact": {
-    title: "Contact",
+    title: "Contact & Software Development Collaborations",
     description: "Get in touch with Yuvraj Singh, an AI engineer and software developer in Lucknow, for projects, collaborations and career opportunities.",
   },
   "/coding-stats": {
-    title: "Coding Profiles",
+    title: "GitHub, LeetCode & Coding Profiles",
     description: "Find Yuvraj Singh's GitHub, LeetCode and HackerRank profiles for software projects and coding practice.",
   },
 } as const;
@@ -59,11 +59,12 @@ export function pageMetadata(
   title: string,
   description: string,
   image?: string | null,
+  imageAlt?: string | null,
 ): Metadata {
   const fullTitle = path === "/" ? homeTitle : `${title} | ${profile.name}`;
   const url = absoluteUrl(path);
   const socialImage = image
-    ? { url: image, alt: `${title} — project by ${profile.name}` }
+    ? { url: image, alt: imageAlt || `${title} project illustration` }
     : defaultSocialImage;
 
   return {

@@ -106,7 +106,7 @@ export default function About() {
         <p className="mb-1.5 text-sm text-muted-foreground">Behind the code</p>
         <div className="flex items-center gap-2.5">
           <Fingerprint aria-hidden="true" className="size-6 text-chart-3 dark:text-chart-2" />
-          <h2 id="about-heading" className="text-2xl font-semibold tracking-tight">About Me</h2>
+          <h2 id="about-heading" className="text-2xl font-semibold tracking-tight">About Yuvraj Singh</h2>
         </div>
         <div aria-hidden="true" className="mt-3 h-0.5 w-16 rounded-full bg-linear-to-r from-chart-4 via-chart-2 to-chart-1" />
       </header>
@@ -115,7 +115,7 @@ export default function About() {
         <div data-about-profile className="flex min-w-0 flex-col items-center text-center">
           <PortraitParticleAnchor />
           <h3 className="mt-3 text-lg font-bold tracking-tight">Yuvraj Singh</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Engineer · Builder · <span className="whitespace-nowrap">Problem Solver</span></p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">AI Engineer · <span className="whitespace-nowrap">Backend Developer</span></p>
           <p className="mt-2 flex items-center justify-center gap-1 text-xs text-muted-foreground">
             <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-chart-3 dark:text-chart-1" />
             Lucknow, India
@@ -153,7 +153,7 @@ export default function About() {
                   <span className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground">CURRENT ROLE</span>
                 </div>
                 <h3 className="text-xl font-bold leading-tight tracking-tight">AI Engineer</h3>
-                <p className="mt-0.5 text-xs font-medium text-chart-4 dark:text-chart-1">@ Tranzita Systems</p>
+                <p className="mt-0.5 text-xs font-medium text-chart-4 dark:text-chart-1"><Link href="/experience">@ Tranzita Systems</Link></p>
               </div>
             </div>
           </BentoCard>
@@ -181,22 +181,22 @@ export default function About() {
               <CardIcon icon={GraduationCap} />
               <span className="text-2xl font-extrabold leading-none tracking-tight text-chart-4 tabular-nums dark:text-chart-1">2027</span>
             </div>
-            <h3 className="text-sm font-semibold leading-snug tracking-tight">B.Tech — CSE</h3>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">Expected graduation</p>
+            <h3 className="text-sm font-semibold leading-snug tracking-tight">B.Tech CSE · <Link href="/experience#education">BBDNIIT</Link></h3>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">2023–2027 · Lucknow</p>
             <p className="mt-1 text-[11px] font-medium leading-snug text-chart-4 dark:text-chart-1">Currently pursuing</p>
           </BentoCard>
 
           <BentoCard reduceMotion={reduceMotion}>
             <div className="mb-1.5"><AgentNetwork active={active} /></div>
             <h3 className="text-sm font-semibold leading-snug tracking-tight">Agentic AI Systems</h3>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">Agents · RAG · Orchestration</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">AI agents · RAG · Orchestration</p>
           </BentoCard>
 
           <BentoCard wide reduceMotion={reduceMotion}>
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-semibold tracking-tight @min-[38rem]/about:text-base">Backend Engineering</h3>
-                <p className="mt-1 text-xs leading-snug text-muted-foreground">My core engineering strength.</p>
+                <p className="mt-1 text-xs leading-snug text-muted-foreground">Building reliable backend services.</p>
               </div>
               <ServerStack active={active} />
             </div>

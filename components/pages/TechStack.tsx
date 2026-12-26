@@ -133,7 +133,7 @@ export default function Skills() {
           />
 
           <h2 className="text-2xl font-semibold tracking-tight">
-            Skills
+            AI &amp; Software Development Skills
           </h2>
         </div>
 

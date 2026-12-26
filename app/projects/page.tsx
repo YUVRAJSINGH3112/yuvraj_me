@@ -11,7 +11,6 @@ import { projectList } from "@/data/projects"
 import {
   Card,
   CardAction,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -29,7 +28,7 @@ export default function () {
       <Navbar />
       <main id="main-content" className="px-4 mt-6 pt-18">
         <p className="text-muted-foreground font-bold leading-none">Featured</p>
-        <h1 className="text-3xl font-extrabold leading-tight">PROJECTS</h1>
+        <h1 className="text-3xl font-extrabold leading-tight">AI &amp; SOFTWARE PROJECTS</h1>
         <ProjectTab />
         <div className=" my-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
           {
@@ -40,9 +39,9 @@ export default function () {
                               <div className="relative aspect-video">
                                 {project.image ? <Image
                                   src={project.image}
-                                  alt={`${project.title} project preview`}
+                                  alt={project.imageAlt ?? ""}
                                   fill
-                                  sizes="(max-width: 767px) calc(100vw - 2rem), 384px"
+                                  sizes="(min-width: 1544px) 384px, (min-width: 1024px) calc(50vw - 24.25rem), (min-width: 824px) 384px, (min-width: 768px) calc(50vw - 1.75rem), (min-width: 416px) 384px, calc(100vw - 2rem)"
                                   className="object-cover
                                   hover:scale-[1.05]
                                   transition-all duration-500 "
@@ -55,7 +54,7 @@ export default function () {
                                   <Badge variant="secondary" className='bg-blue-400 border border-neutral-400'>{project.type}</Badge>
                                 </CardAction>
                 
-                                <CardTitle role="heading" aria-level={2} className="text-xl font-extrabold">
+                                <CardTitle as="h2" className="text-xl font-extrabold">
                                   {project.title}
                                 </CardTitle>
                 

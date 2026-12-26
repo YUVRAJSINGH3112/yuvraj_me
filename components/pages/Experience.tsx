@@ -19,7 +19,7 @@ export default function ExperienceSection() {
           />
 
           <h2 className="text-2xl font-semibold tracking-tight">
-            Experience
+            AI Engineering Experience
           </h2>
         </div>
 
@@ -86,7 +86,7 @@ export default function ExperienceSection() {
             "
           />
 
-         View my journey
+         View experience &amp; education
 
           <ArrowUpRight
             className="

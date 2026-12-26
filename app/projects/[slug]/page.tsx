@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const project = projectList.find((item) => item.slug === slug);
     if (!project) notFound();
-    return pageMetadata(`/projects/${slug}`, project.title, project.description, project.image);
+    return pageMetadata(`/projects/${slug}`, project.seoTitle, project.description, project.image, project.imageAlt);
 }
 
 export default async function Page({
@@ -36,6 +36,7 @@ export default async function Page({
     if (!project) {
         notFound()
     }
+    const nextProject = projectList[(projectList.indexOf(project) + 1) % projectList.length];
     return (
         <div className="bg-background">
             <Navbar />
@@ -47,7 +48,7 @@ export default async function Page({
                     <div className="relative mx-auto h-[220px] w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-secondary/40 sm:h-[300px] md:h-[360px]">
                         {project.image ? <Image
                             src={project.image}
-                            alt={`${project.title} project preview`}
+                            alt={project.imageAlt ?? ""}
                             fill
                             sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 2rem), (max-width: 1639px) calc(100vw - 45rem), 896px"
                             preload
@@ -57,7 +58,7 @@ export default async function Page({
 
                     <div className="mx-auto w-full max-w-4xl">
                         <h1 className="text-3xl font-extrabold uppercase tracking-tight text-foreground sm:text-4xl">
-                            {project.title}
+                            {project.seoTitle}
                         </h1>
                         <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
                             {project.longDescription}
@@ -76,7 +77,7 @@ export default async function Page({
 
                 <div className="mx-auto mb-10 flex w-full max-w-4xl flex-col gap-6">
                     <div>
-                        <h2 className="text-2xl font-bold mb-5">Tags:</h2>
+                        <h2 className="text-2xl font-bold mb-5">Technologies &amp; Topics</h2>
                         <div className="tags flex flex-wrap gap-3">
                             {project.tags.map((tag, i) => {
                                 return (
@@ -92,7 +93,7 @@ export default async function Page({
                         </div>
                     </div>
                     <div>
-                        <h2 className="text-2xl font-bold mb-2">Features:</h2>
+                        <h2 className="text-2xl font-bold mb-2">Key Features</h2>
                         <ul className="list-disc pl-5 space-y-1">
                             {project.features?.map((item, i) => (
                                 <li key={i}>{item}</li>
@@ -101,7 +102,7 @@ export default async function Page({
                     </div>
 
                     <div>
-                        <h2 className="text-2xl font-bold mb-2">Functionality:</h2>
+                        <h2 className="text-2xl font-bold mb-2">How It Works</h2>
                         <ul className="list-disc pl-5 space-y-1">
                             {project.functionality?.map((item, i) => (
                                 <li key={i}>{item}</li>
@@ -111,7 +112,7 @@ export default async function Page({
                 </div>
                 <div className="w-full flex">
                     <Button asChild variant="outline" className="ml-auto">
-                        <Link href={`/projects/${projectList[(projectList.indexOf(project) + 1) % projectList.length].slug}`}>Next project <CornerUpRight /></Link>
+                        <Link href={`/projects/${nextProject.slug}`} aria-label={`Next project: ${nextProject.title}`}>Next project <CornerUpRight /></Link>
                     </Button>
                 </div>
             </main>

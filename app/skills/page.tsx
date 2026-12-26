@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import Navbar from "@/components/pages/Navbar";
 
 import SkillsExplorer from "@/components/skills/SkillsExplorer";
 
@@ -15,6 +16,7 @@ export default function SkillsPage() {
         px-4 pb-16 pt-12 sm:px-6
       "
     >
+      <Navbar/>
       {/* Back Navigation */}
       <Link
         href="/"
@@ -64,11 +66,11 @@ export default function SkillsPage() {
         </p>
 
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          My Tech Stack.
+          AI &amp; Backend Development Skills
         </h1>
 
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          The tools behind everything I build.
+          My technical toolkit for agentic AI, RAG, backend engineering, full-stack development and cloud infrastructure.
         </p>
 
         {/* Gradient Underline */}

@@ -129,6 +129,7 @@ export default function Navbar() {
       "
     >
       <noscript>
+        <style>{'nav[aria-label="Main navigation"] { position: static !important; }'}</style>
         <div className="flex flex-wrap gap-3 bg-background p-3">
           {navLinks.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
         </div>
@@ -156,7 +157,7 @@ export default function Navbar() {
             alt="Yuvraj Singh Logo"
             width={40}
             height={40}
-            priority
+            loading="eager"
             className="
               object-contain
               transition-transform duration-300

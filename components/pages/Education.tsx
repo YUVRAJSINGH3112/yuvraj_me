@@ -16,7 +16,7 @@ export default function EducationSection() {
           />
 
           <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-            Education
+            Computer Science Education
           </h2>
         </div>
 
@@ -193,4 +193,4 @@ export default function EducationSection() {
       </div>
     </section>
   );
-}   
+}

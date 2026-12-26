@@ -229,7 +229,7 @@ function ProjectCard({ project }: { project: Project }) {
             </Badge>
           </CardAction>
 
-          <CardTitle role="heading" aria-level={3}
+          <CardTitle as="h3"
             className="
               text-xl font-extrabold
               transition-colors duration-300
@@ -266,7 +266,7 @@ export default function Projects() {
   );
 
   return (
-    <section className="h-full">
+    <section id="projects" className="h-full">
       {/* Section heading */}
       <div className="mt-6">
         <p className="leading-none text-muted-foreground">
@@ -277,7 +277,7 @@ export default function Projects() {
           <FolderKanban
             className="size-6 text-chart-3 dark:text-chart-1"
           />
-          Projects
+          AI &amp; Backend Projects
         </h2>
 
         <div

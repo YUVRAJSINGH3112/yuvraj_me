@@ -59,7 +59,7 @@ export default function Hero() {
                 "text-chart-4 dark:text-chart-1"
               )}
             >
-              Software Engineer
+              Developer Portfolio
             </span>
           </div>
 
@@ -71,7 +71,7 @@ export default function Hero() {
               "tracking-[-0.045em]"
             )}
           >
-            Hi, I&apos;m
+            Hi, I&apos;m{" "}
             <br />
 
             Yuvraj Singh
@@ -86,7 +86,7 @@ export default function Hero() {
               "sm:text-xl"
             )}
           >
-            Building intelligent systems.
+            {profile.role}
           </h2>
 
           {/* Short introduction */}
@@ -98,8 +98,8 @@ export default function Hero() {
               "sm:text-base"
             )}
           >
-            I build scalable backends, autonomous agents
-            and AI-powered applications.
+            I build agentic AI applications, RAG pipelines
+            and scalable backend systems.
           </p>
 
           {/* Location and current role */}
@@ -112,12 +112,12 @@ export default function Hero() {
           >
             <span className="flex items-center gap-1">
               <MapPin size={13} />
-              Lucknow, India
+              {profile.location}
             </span>
 
             <span className="text-chart-2">·</span>
 
-            <span>AI Engineer @ Tranzita</span>
+            <span>AI Engineer @ Tranzita Systems</span>
           </div>
 
           {/* Original Shadcn buttons */}
@@ -160,7 +160,7 @@ export default function Hero() {
               href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="Yuvraj Singh on LinkedIn"
               className={cn(
                 "rounded-full border border-border p-2.5",
                 "text-muted-foreground",
@@ -198,7 +198,7 @@ export default function Hero() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label="Yuvraj Singh on GitHub"
               className={cn(
                 "rounded-full border border-border p-2.5",
                 "text-muted-foreground",

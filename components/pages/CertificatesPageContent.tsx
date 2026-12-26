@@ -477,7 +477,7 @@ function CertificateCard({
           {/* Title and Issuer */}
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <CardTitle role="heading" aria-level={2}
+              <CardTitle as="h2"
                 className="
                   text-lg font-bold tracking-tight
                   transition-colors duration-300

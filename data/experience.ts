@@ -26,9 +26,9 @@ export const experiences: Experience[] = [
       "MongoDB",
     ],
     description: [
-      "Developing AI-powered applications and agentic workflows.",
-      "Building RAG pipelines and backend integrations.",
-      "Working with LLMs, vector databases and AI tools.",
+      "Developing AI-powered applications and agentic AI workflows with LangChain and LangGraph.",
+      "Building retrieval-augmented generation (RAG) pipelines and Python backend integrations with FastAPI.",
+      "Working with large language models (LLMs), vector databases and AI tools.",
     ],
   },
   {
@@ -46,7 +46,7 @@ export const experiences: Experience[] = [
     ],
     description: [
       "Developed responsive full-stack web applications.",
-      "Worked on frontend and backend integrations.",
+      "Worked on frontend and backend integrations using React, Node.js and MongoDB.",
     ],
   },
 ];

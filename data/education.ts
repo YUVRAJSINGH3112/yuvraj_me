@@ -17,7 +17,7 @@ export const educations: Education[] = [
     duration: "2023 - 2027",
     location: "Lucknow, India",
     description: [
-      "Computer Science and Engineering",
+      "Currently pursuing B.Tech in Computer Science and Engineering (CSE) at BBDNIIT, Lucknow.",
       "Expected graduation: 2027",
     ],
   },

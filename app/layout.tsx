@@ -26,7 +26,7 @@ export default function RootLayout({
         className={hanken.className}
       >
         <noscript><style>{'[data-seo-reveal] { opacity: 1 !important; transform: none !important; }'}</style></noscript>
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:p-3 focus:text-foreground">Skip to main content</a>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-background focus:p-3 focus:text-foreground">Skip to main content</a>
         <ThemeProvider attribute="class">
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </ThemeProvider>

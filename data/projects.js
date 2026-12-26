@@ -2,11 +2,13 @@ export const projectList = [
   {
   title: "SiteForge",
   slug: "siteforge",
-  description: "An AI-powered website builder that generates complete websites from natural language prompts using LLMs.",
+  seoTitle: "SiteForge – AI Website Builder",
+  description: "An AI website builder that generates website code from natural language prompts using OpenRouter, the MERN stack and a live sandbox preview.",
 
-  longDescription: "SiteForge is a full-stack AI-powered website builder built using the MERN stack. It allows users to generate websites by simply describing their requirements in natural language. Integrated with the OpenRouter API, the platform uses Large Language Models (LLMs) to generate website code dynamically. It features a secure authentication system, backend API integration, and sandbox-based execution to safely generate, run, and preview websites in real time.",
+  longDescription: "SiteForge is my full-stack AI website builder for turning a plain-language request into a live website preview. A React frontend sends the prompt to an Express and Node.js REST API, which uses OpenRouter to request website code from large language models (LLMs). The generated code runs in an isolated sandbox so users can view the result without running it directly in the application. JWT authentication and MongoDB support account and project management. The project connects generative AI with backend API design, sandbox execution and a practical frontend workflow.",
 
   image: "/images/siteforge.jpeg",
+  imageAlt: "SiteForge interface showing a website generation prompt and live storefront preview",
 
   github: "https://github.com/YUVRAJSINGH3112/SiteForge",
 
@@ -54,9 +56,11 @@ export const projectList = [
 {
   title: "AlertX",
   slug: "alertx",
-  description: "A real-time accident detection system that automatically notifies nearby hospitals and police with live location.",
-  longDescription: "AlertX is a real-time AI-powered accident detection and emergency response platform that leverages mobile accelerometer data to automatically identify crash incidents and instantly notify nearby emergency services. Built with a WebSocket-based architecture, the system ensures ultra-fast communication by transmitting the user's live location to hospitals and police authorities within a 10km radius, enabling rapid intervention and reducing response time in critical situations. AlertX continuously monitors a user's motion using device sensors such as the accelerometer to detect sudden impacts or abnormal movement patterns that may indicate an accident. Upon detection, the system triggers an automated emergency workflow that sends real-time alerts to nearby authorities through a WebSocket-based infrastructure. The platform includes dual dashboards—one for users and another for emergency responders—allowing seamless tracking, live location visualization, and instant action. By combining sensor intelligence, geolocation, and real-time communication, AlertX aims to create a faster and more reliable emergency response ecosystem.",  
+  seoTitle: "AlertX – Real-Time Accident Detection",
+  description: "An accident detection and emergency alert project using mobile motion sensors, WebSockets and live geolocation for nearby responders.",
+  longDescription: "AlertX explores how mobile accelerometer data and real-time backend communication can support accident detection and emergency response. When the device detects unusual motion or a possible crash, the application triggers an alert through a WebSocket connection. Its location-based notification workflow targets hospitals and police within a 10 km radius. Separate user and responder dashboards display the alert and live location. The project combines sensor analysis, geolocation filtering and a persistent client-server connection to demonstrate an automated emergency notification workflow.",
   image: "/images/AlertX.webp",
+  imageAlt: "Map with location markers illustrating AlertX's location-based emergency alerts",
   github: "https://github.com/YUVRAJSINGH3112/accident-detection",
   live: "https://alertx.vercel.app",
   tags: [
@@ -94,12 +98,14 @@ export const projectList = [
 {
   title: "FoodEase",
   slug: "foodease",
-  description: "A scalable cloud-based food ordering platform with real-time order management, secure authentication, and AWS deployment.",
+  seoTitle: "FoodEase – AWS Food Ordering Platform",
+  description: "A full-stack food ordering application with Express REST APIs, JWT authentication, MongoDB Atlas and AWS deployment via GitHub Actions.",
   
   longDescription:
-    "FoodEase is a full-stack cloud-native food ordering platform inspired by modern food delivery applications. It enables users to browse restaurants, explore menus, place orders, and manage their profiles through a responsive and intuitive interface. The platform is built using a scalable microservice-ready architecture and deployed entirely on AWS cloud infrastructure to ensure high availability, reliability, and seamless performance. The application leverages Amazon EC2 for backend hosting, Amazon S3 for frontend hosting, Nginx as a reverse proxy, PM2 for process management, MongoDB Atlas for cloud database management, and GitHub Actions for automated CI/CD deployment. FoodEase incorporates JWT-based authentication, role-based access control, secure REST APIs, and optimized cloud deployment practices, making it production-ready and capable of handling large-scale traffic efficiently.",
+    "FoodEase is a cloud-based full-stack food ordering project where users can browse restaurants, explore menus, place orders and manage their profiles. The React frontend communicates with an Express REST API backed by MongoDB Atlas, with JWT authentication and role-based access control. The deployment separates frontend hosting on Amazon S3 from backend services on Amazon EC2, using Nginx as a reverse proxy and PM2 to manage backend processes. GitHub Actions automates the deployment workflow. The project demonstrates backend engineering, cloud infrastructure and CI/CD in a complete ordering application.",
   
   image: null,
+  imageAlt: null,
   
   github: "",
   live: "",
@@ -169,11 +175,13 @@ export const projectList = [
 {
   title: "Voxera",
   slug: "voxera",
-  description: "A plug-and-play platform to build AI chatbots and voice agents with agentic actions.",
+  seoTitle: "Voxera – Agentic AI & Voice Agents",
+  description: "An agentic AI platform for building chatbots and voice agents with tool-based actions, RAG knowledge bases and a unified management dashboard.",
   
-  longDescription: "Voxera is a next-generation AI platform designed to simplify the creation of intelligent chatbots and voice agents. It eliminates the complexity of building bots from scratch by providing a plug-and-play solution where developers can deploy powerful AI agents with minimal setup. Voxera supports agentic AI bots capable of performing tool-based actions and RAG-powered bots that leverage custom knowledge bases for context-aware responses. The platform integrates both chatbots and voicebots into a unified system, allowing seamless management through a centralized dashboard. With features like one-click AI model switching, multi-bot management, and real-time analytics, Voxera reduces development time and infrastructure overhead. It also addresses the limitations of traditional IVR systems by introducing agentic voicebots that can handle peak loads efficiently, ensuring a smooth and scalable user experience. Powered by modern AI technologies, Voxera aims to make advanced conversational AI accessible, scalable, and easy to integrate into any application.",
+  longDescription: "Voxera is an agentic AI project designed to help developers create and integrate conversational chatbots and voice agents. Bots can perform tool-based actions and use retrieval-augmented generation (RAG) to answer questions using a custom knowledge base. The voice workflow converts speech to text, processes the query and returns a spoken response, providing an alternative to traditional IVR interactions. A unified dashboard manages multiple bots, conversation history, analytics and model switching. Voxera brings together AI agent orchestration, knowledge retrieval and conversational interfaces in one integration workflow.",
 
   image: "/images/Voxera.png",
+  imageAlt: "Voxera illustration with AI chatbot, voice agent, RAG knowledge base and model switching features",
   github: "",
   live: "https://splendorous-blancmange-eaa8bd.netlify.app/",
 
@@ -220,17 +228,20 @@ export const projectList = [
 {
   title: "Developer Portfolio",
   slug: "developer-portfolio",
-  description: "A modern developer portfolio showcasing projects, skills, and achievements with a sleek futuristic UI and smooth user experience.",
+  seoTitle: "Building a Next.js Developer Portfolio",
+  description: "A Next.js and React portfolio project featuring server-rendered project pages, responsive layouts, interactive 3D particles and smooth scrolling.",
 
-  longDescription: "Developer Portfolio is a fully responsive and visually engaging personal website designed to showcase projects, technical skills, and achievements in a modern and interactive way. Built with a focus on clean UI/UX and performance, the portfolio features a futuristic glassmorphism design with smooth animations and dynamic components. It serves as a centralized platform for presenting work, including detailed project pages, live demos, and GitHub integrations. The portfolio is optimized for all devices, ensuring a seamless experience across desktop and mobile. With reusable components, modular architecture, and scalable design, it allows easy updates and customization. The goal of this project is to create a strong personal brand presence while demonstrating frontend development expertise and design sensibility.",
+  longDescription: "This Next.js portfolio is the website I built to present my work as an AI engineer and software developer. The React application uses the Next.js App Router, reusable components and data-driven project pages to organize experience, skills, certifications and project details. Interactive 3D particles, smooth scrolling and theme controls create the visual experience, while server-rendered page content makes the project descriptions and navigation accessible without JavaScript. The project demonstrates frontend development, responsive design, structured metadata and the integration of interactive graphics with a content-focused website.",
 
   image: "/images/avatar.png",
+  imageAlt: "Illustrated portrait of Yuvraj Singh used in his Next.js portfolio",
   github: "https://github.com/YUVRAJSINGH3112/yuvraj_me",
   live: "https://yuvraj-site.netlify.app/",
 
   tags: [
     "Frontend",
     "React",
+    "Next.js",
     "Portfolio",
     "UI/UX",
     "Responsive Design",
@@ -268,11 +279,13 @@ export const projectList = [
 {
   title: "DonateHub",
   slug: "donatehub",
-  description: "A secure and user-friendly donation platform with Razorpay integration for seamless online contributions.",
+  seoTitle: "DonateHub – Razorpay Donation Platform",
+  description: "A full-stack donation website with Razorpay checkout, online payment methods, campaign management and donation tracking.",
 
-  longDescription: "DonateHub is a modern web-based donation platform designed to simplify the process of contributing to meaningful causes. It enables users to donate securely through an integrated payment gateway, ensuring fast and reliable transactions. The platform focuses on creating a seamless and trustworthy experience by offering a clean interface, transparent donation tracking, and instant payment confirmation. With Razorpay integration, users can donate using multiple payment methods including UPI, cards, and net banking. The system is built with scalability in mind, allowing organizations to manage campaigns, track contributions, and analyze donation trends. DonateHub aims to bridge the gap between donors and causes by providing a simple, secure, and efficient digital donation ecosystem.",
+  longDescription: "DonateHub is a donation website project that integrates Razorpay checkout into an online contribution workflow. Donors select a campaign, enter an amount and complete a payment using supported methods such as UPI, cards or net banking. The application handles payment status and confirmation, with transaction records supporting donation history, contribution tracking and campaign management. The project focuses on payment gateway integration, responsive web development and the backend workflow that connects a donor's checkout to the donation record.",
 
   image: "/images/DonateHub.png",
+  imageAlt: "DonateHub donation illustration showing a green heart and Razorpay payment options",
   github: "https://github.com/YUVRAJSINGH3112/Donation-Website-Project",
   live: "",
 
@@ -287,7 +300,7 @@ export const projectList = [
   ],
 
   features: [
-    "Secure online donations using  integration",
+    "Online donations using Razorpay payment gateway integration",
     "Support for multiple payment methods (UPI, cards, net banking, wallets)",
     "Clean and user-friendly donation interface",
     "Real-time payment status and confirmation",

@@ -674,7 +674,7 @@ function AchievementCard({
           </span>
         </div>
 
-        <CardTitle
+        <CardTitle as="h2"
           className="
             mt-3 text-lg font-bold tracking-tight
             transition-colors duration-300
@@ -768,7 +768,7 @@ export default function Achievements() {
           />
 
           <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-            Milestones that shaped my engineering journey.
+            Highlights from my software development, technical leadership and hackathon experience.
           </p>
         </header>
 

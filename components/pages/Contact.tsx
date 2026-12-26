@@ -64,7 +64,7 @@ export default function Contact() {
           />
 
           <CardHeader>
-            <CardTitle role="heading" aria-level={3} className="text-xl font-extrabold">
+            <CardTitle as="h3" className="text-xl font-extrabold">
               CONTACT ME
             </CardTitle>
 
@@ -150,7 +150,7 @@ export default function Contact() {
           />
 
           <CardHeader>
-            <CardTitle role="heading" aria-level={3} className="flex items-center gap-2 text-xl font-extrabold">
+            <CardTitle as="h3" className="flex items-center gap-2 text-xl font-extrabold">
               <Handshake
                 size={20}
                 className="shrink-0 text-chart-3 dark:text-chart-1"

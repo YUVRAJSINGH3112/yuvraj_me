@@ -25,7 +25,7 @@ export default function CodingProfilesPage() {
           </h1>
           <div className="mt-3 h-0.5 w-16 rounded-full bg-linear-to-r from-chart-4 via-chart-2 to-chart-1" />
           <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-            Explore my coding practice, open-source projects and problem-solving activity.
+            Explore my GitHub repositories, LeetCode problem solving and HackerRank programming practice.
           </p>
         </header>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -33,7 +33,7 @@ export default function CodingProfilesPage() {
             <Card key={name} className="transition-all duration-300 hover:border-chart-2/50 hover:shadow-lg">
               <CardContent className="flex flex-col gap-4">
                 <Icon className="size-7 text-chart-3 dark:text-chart-1" />
-                <CardTitle role="heading" aria-level={2} className="text-xl font-bold">{name}</CardTitle>
+                <CardTitle as="h2" className="text-xl font-bold">{name}</CardTitle>
                 <p className="text-muted-foreground">{description}</p>
                 <Button variant="outline" asChild>
                   <a href={url} target="_blank" rel="noopener noreferrer">View {name} profile <ExternalLink /></a>

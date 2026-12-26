@@ -481,7 +481,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
               {item.meta}
             </p>
 
-            <CardTitle role="heading" aria-level={3}
+            <CardTitle as="h3"
               className="
                 mt-1 text-xl font-bold tracking-tight
                 transition-colors duration-300

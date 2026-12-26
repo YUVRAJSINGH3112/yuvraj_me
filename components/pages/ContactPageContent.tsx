@@ -49,12 +49,12 @@ export default function page() {
             <main id="main-content" className="flex flex-col justify-between min-h-screen pb-4 pt-20 lg:px-90">
                 <div className='pb-14'>
                     <div className='px-4 mt-8 flex flex-col gap-2'>
-                        <h1 className='font-extrabold text-4xl'>CONTACT ME</h1>
-                        <p className='text-muted-foreground'>Have something in mind, or just want to say hello?</p>
+                        <h1 className='font-extrabold text-4xl'>CONTACT YUVRAJ SINGH</h1>
+                        <p className='text-muted-foreground'>Get in touch about AI engineering, software development projects or collaborations.</p>
                     </div>
                     <div className="w-full max-w-md p-4">
 
-                        <form onSubmit={handleSubmit}>
+                        <form action="https://formspree.io/f/mnjgopjz" method="POST" onSubmit={handleSubmit}>
                             <FieldGroup>
                                 <FieldSet>
                                     <FieldLegend>Drop me a message</FieldLegend>
