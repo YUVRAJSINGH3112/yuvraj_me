@@ -1,5 +1,6 @@
 import { staticPageMetadata } from "@/lib/seo";
 import StructuredData from "@/components/seo/StructuredData";
+import { websiteSchema } from "@/lib/seo";  
 
 export const metadata = staticPageMetadata("/");
 

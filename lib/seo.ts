@@ -5,7 +5,7 @@ import { profile } from "@/data/profile";
 export const siteUrl = new URL(
   process.env.SITE_URL || "https://yuvraj-site.netlify.app",
 ).origin;
-export const siteName = `${profile.name} Portfolio`;
+export const siteName = profile.name;
 export const homeTitle = `${profile.name} | ${profile.role} Portfolio`;
 export const siteDescription =
   "Yuvraj Singh is an AI Engineer at Tranzita Systems and software developer in Lucknow, pursuing B.Tech CSE at BBDNIIT and building agentic AI and backend systems.";
@@ -124,4 +124,13 @@ export const siteMetadata: Metadata = {
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
   },
+};
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: siteName,
+  alternateName: `${profile.name} Portfolio`,
+  url: absoluteUrl("/"),
+  description: siteDescription,
 };
