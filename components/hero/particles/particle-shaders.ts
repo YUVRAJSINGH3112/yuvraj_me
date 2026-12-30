@@ -1,9 +1,13 @@
+import { PATH_SAMPLES } from "./particle-flow";
+
 export const vertexShader = /* glsl */ `
   attribute vec3 aTarget;
   attribute vec4 aParameters;
   attribute vec3 aScatter;
+  attribute vec4 aFlow;
 
   uniform float uProgress;
+  uniform float uExit;
   uniform float uTime;
   uniform float uDpr;
   uniform float uDark;
@@ -14,6 +18,17 @@ export const vertexShader = /* glsl */ `
   uniform vec2 uHeroCenter;
   uniform vec2 uPortraitCenter;
   uniform vec2 uLook;
+  uniform float uScroll;
+  uniform float uRebase;
+  uniform float uDrift;
+  uniform float uHeight;
+  uniform vec4 uSides;
+  uniform float uAmbientCount;
+  uniform float uRoute;
+  uniform float uTravel;
+  uniform float uRibbon;
+  uniform vec2 uPrimary[${PATH_SAMPLES}];
+  uniform vec2 uSecondary[${PATH_SAMPLES}];
 
   varying float vTone;
   varying float vAlpha;
@@ -30,7 +45,85 @@ export const vertexShader = /* glsl */ `
     return p + pivot;
   }
 
+  vec2 samplePath(float t) {
+    float f = clamp(t, 0.0, 1.0) * ${PATH_SAMPLES - 1}.0;
+    int i = min(int(f), ${PATH_SAMPLES - 2});
+    if (aFlow.x < 0.5) return mix(uPrimary[i], uPrimary[i+1], f - float(i));
+    return mix(uSecondary[i], uSecondary[i+1], f - float(i));
+  }
+
+  // Return a screen-space point in one of three fine, gently bending strands.
+  vec2 stream(float t) {
+    vec2 tangent = samplePath(t + 0.02) - samplePath(t - 0.02);
+    vec2 normal = vec2(-tangent.y, tangent.x) / max(0.1, length(tangent));
+    float lane = floor(aFlow.z * 3.0) - 1.0;
+    float arc = sin(t * 3.141593);
+    float offset = lane * 0.57 + 0.31 * sin(9.0 * t + lane) + (aFlow.y - 0.5) * 0.23;
+    return samplePath(t) + normal * offset * arc * uRibbon - vec2(0.0, uScroll);
+  }
+
+  void flow() {
+    float seed = aParameters.w;
+    float id = float(gl_VertexID);
+    float delay = 0.39 * aFlow.w;
+    float t = smoothstep(delay, 0.76 + 0.24 * aFlow.w, uExit);
+    float released = smoothstep(0.0, 0.92, t);
+    vec2 origin = vec2(uPortraitCenter.x, -uPortraitCenter.y) + aTarget.xy * vec2(1.0, -1.0) * uPortraitScale;
+    // Free each particle from page movement at its own release point.
+    // Loose grains drift down in screen space and wrap beyond the viewport.
+    vec2 birth = origin + vec2(0.0, uRebase);
+    vec2 band = aFlow.x < 0.5 ? uSides.xy : uSides.zw;
+    float spread = fract(2.0 * aFlow.x);
+    float sway = sin(seed * 41.0 + uDrift * 0.0025) * 0.055;
+    float x = mix(band.x, band.y, 0.06 + 0.88 * spread + sway);
+    float y = birth.y + (0.26 + 1.12 * aFlow.y) * uHeight + uDrift * (0.14 + aFlow.z * 0.26);
+    vec2 pos = mix(origin, birth, smoothstep(0.0, 0.23, t));
+    float breeze = (aTarget.x * 0.43 + aScatter.x + sin(aFlow.z * 36.0 + t * 6.0) * 0.28);
+    pos.x += breeze * uPortraitScale * sin(t * 3.141593);
+    pos.x = mix(pos.x, x, smoothstep(0.07, 0.82, t));
+    pos.y = mix(pos.y, y, t * t);
+    pos.y = mod(pos.y + 0.06 * uHeight, 1.12 * uHeight) - 0.06 * uHeight;
+
+    float inBand = aFlow.x < 0.5 ? 1.0 - smoothstep(band.y, band.y + 3.0, pos.x)
+      : smoothstep(band.x - 3.0, band.x, pos.x);
+    // The portrait slot is the only opening in the content column. Occlude
+    // grains behind the profile copy and About cards on the way to the sides.
+    vec2 edge = vec2(uPortraitCenter.x, -uPortraitCenter.y) + uPortraitScale * 1.53;
+    float slot = 1.0 - smoothstep(0.0, 7.0, max(pos.x - edge.x, pos.y - edge.y));
+    float visible = max(slot, inBand) * smoothstep(60.0, 84.0, pos.y);
+    float keep = 1.0 - step(uAmbientCount, id);
+    float alpha = mix(0.65 + seed * 0.35, keep * (0.42 + seed * 0.55), released);
+    float tone = mix(aParameters.y, 0.27 + aFlow.z * 0.7, released);
+    float originalSize = mix(3.35 - aParameters.y * 1.55, 2.05 + aParameters.y * 0.8, uDark);
+    float size = mix(originalSize * (0.72 + seed * 0.52) * uDensity, 1.7 + seed * 1.85, released);
+
+    if (uRoute > 0.0) {
+      bool approach = uRoute == 1.0;
+      float q = clamp((uTravel - aFlow.w * 0.43) / 0.57, 0.0, 1.0);
+      float gather = approach ? smoothstep(0.0, 0.46, q) : 1.0;
+      float travel = approach ? smoothstep(0.34, 1.0, q) : q;
+      pos = mix(pos, stream(travel), gather);
+      float arrival = 1.0 - smoothstep(0.87, 1.0, travel);
+      float emerge = approach ? 1.0 : smoothstep(0.0, 0.13, travel);
+      float envelope = arrival * emerge;
+      visible = mix(visible, smoothstep(60.0, 84.0, pos.y), gather);
+      alpha = mix(alpha, (0.56 + seed * 0.44) * envelope, gather);
+      size = mix(size, (2.0 + seed * 1.45) * envelope, gather);
+      tone = mix(tone, 0.54 + aFlow.z * 0.42, gather);
+    }
+    vAlpha = visible * alpha;
+    vTone = tone;
+    vBurst = 0.0;
+    vPortrait = 1.0 - released;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos.x, -pos.y, 0.0, 1.0);
+    gl_PointSize = size * uDpr;
+  }
+
   void main() {
+    if (uExit > 0.0 || uRoute > 0.0) {
+      flow();
+      return;
+    }
     float seed = aParameters.w;
     float p = uProgress;
     float localProgress = smoothstep(seed * 0.13, 0.86 + seed * 0.14, p);

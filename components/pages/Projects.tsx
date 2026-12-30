@@ -24,7 +24,6 @@ import {
   FolderKanban,
 } from "lucide-react";
 
-import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 import ProjectTechnologies from "./ProjectTechnologies";
@@ -76,20 +75,9 @@ function ProjectCard({ project }: { project: Project }) {
   };
 
   return (
-    <motion.div
-      data-seo-reveal
-      initial={
-        reduceMotion
-          ? false
-          : { opacity: 0, y: 15 }
-      }
-      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: reduceMotion ? 0 : 0.35 }}
-      className="h-full min-w-0"
-    >
+    <div data-scroll-reveal className="h-full min-w-0">
       <Card
+        data-particle-card="project"
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -208,6 +196,7 @@ function ProjectCard({ project }: { project: Project }) {
             }}
           >
             <ProjectVisual
+              scrollDriven
               slug={project.slug}
               title={project.title}
             />
@@ -256,7 +245,7 @@ function ProjectCard({ project }: { project: Project }) {
           </Button>
         </CardFooter>
       </Card>
-    </motion.div>
+    </div>
   );
 }
 
@@ -268,7 +257,7 @@ export default function Projects() {
   return (
     <section id="projects" className="h-full">
       {/* Section heading */}
-      <div className="mt-6">
+      <div data-scroll-reveal className="mt-6">
         <p className="leading-none text-muted-foreground">
           Featured
         </p>

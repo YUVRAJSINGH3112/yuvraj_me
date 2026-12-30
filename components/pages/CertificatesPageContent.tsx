@@ -20,7 +20,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useRef } from "react";
 import type { MouseEvent } from "react";
@@ -289,10 +288,8 @@ function CertificateVisual({
 // Individual Certificate Card
 function CertificateCard({
   certificate,
-  index,
 }: {
   certificate: Certificate;
-  index: number;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
@@ -340,23 +337,9 @@ function CertificateCard({
   };
 
   return (
-    <motion.div
-      data-seo-reveal
-      initial={
-        reduceMotion
-          ? false
-          : { opacity: 0, y: 20 }
-      }
-      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.4,
-        delay: reduceMotion ? 0 : (index % 2) * 0.1,
-      }}
-      className="h-full min-w-0"
-    >
+    <div className="h-full min-w-0">
       <Card
+        data-particle-card="certificate"
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -618,7 +601,7 @@ function CertificateCard({
 
         </CardContent>
       </Card>
-    </motion.div>
+    </div>
   );
 }
 
@@ -629,8 +612,9 @@ export default function CertificatesPage() {
       <Navbar />
 
       <main id="main-content"
+        data-particle-page="/certificates"
         className="
-          mx-auto w-full max-w-3xl
+          relative z-10 mx-auto w-full max-w-3xl
           px-4 pb-16 pt-24
           sm:px-6 lg:pt-30
         "
@@ -702,11 +686,10 @@ export default function CertificatesPage() {
 
         {/* All Certificates */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {certificates.map((certificate, index) => (
+          {certificates.map((certificate) => (
             <CertificateCard
               key={certificate.id}
               certificate={certificate}
-              index={index}
             />
           ))}
         </div>

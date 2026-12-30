@@ -8,7 +8,7 @@ export default function ExperienceSection() {
     <section id="experience" className="w-full py-12">
 
       {/* Section Heading */}
-      <div className="mb-8">
+      <div data-experience-heading className="mb-8">
         <p className="mb-1.5 text-sm text-muted-foreground">
           Featured
         </p>
@@ -24,7 +24,7 @@ export default function ExperienceSection() {
         </div>
 
         {/* Gradient Underline */}
-        <div className="mt-3 h-0.5 w-16 rounded-full bg-gradient-to-r from-chart-4 via-chart-2 to-chart-1" />
+        <div data-experience-underline className="mt-3 h-0.5 w-16 rounded-full bg-gradient-to-r from-chart-4 via-chart-2 to-chart-1" />
       </div>
 
       {/* Timeline */}
@@ -32,6 +32,7 @@ export default function ExperienceSection() {
 
         {/* Gradient Timeline Line */}
         <div
+          data-experience-line
           aria-hidden="true"
           className="
             absolute bottom-0 left-0 top-0 w-px

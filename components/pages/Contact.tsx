@@ -25,7 +25,7 @@ export default function Contact() {
   return (
     <section className="my-10">
       {/* Section heading */}
-      <div className="mt-10 mb-6">
+      <div data-scroll-reveal className="mt-10 mb-6">
         <p className="leading-none text-muted-foreground">
           Get in
         </p>
@@ -38,7 +38,7 @@ export default function Contact() {
         <div className="mt-2 h-0.5 w-16 rounded-full bg-linear-to-r from-chart-4 via-chart-2 to-chart-1" />
       </div>
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
+      <div data-scroll-reveal className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
         {/* Contact card */}
         <Card
           className="

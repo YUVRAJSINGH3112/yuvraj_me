@@ -8,6 +8,13 @@ html{
   scrollbar-gutter: stable;
 }
 
+/* These cards have a one-pixel Tailwind ring. Tint that existing stroke only
+   for the scroll interval in which a packet enters the card. */
+[data-particle-card][style*="--particle-light"] {
+  --tw-ring-color: color-mix(in oklab, var(--chart-2) var(--particle-light), color-mix(in oklab, var(--foreground) 10%, transparent));
+  transition-property: translate, transform, border-color;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

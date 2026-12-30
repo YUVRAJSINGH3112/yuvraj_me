@@ -6,6 +6,7 @@ import { useRef } from "react";
 interface ProjectVisualProps {
   slug: string;
   title: string;
+  scrollDriven?: boolean;
 }
 
 const waveHeights = [
@@ -17,11 +18,12 @@ const waveHeights = [
 export default function ProjectVisual({
   slug,
   title,
+  scrollDriven = false,
 }: ProjectVisualProps) {
   const reduceMotion = useReducedMotion();
   const visualRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(visualRef);
-  const active = isInView && !reduceMotion;
+  const active = !scrollDriven && isInView && !reduceMotion;
 
   const renderVisual = () => {
     switch (slug.toLowerCase()) {

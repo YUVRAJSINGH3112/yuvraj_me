@@ -203,13 +203,16 @@ export function createAttributes(robot: PointCloud, portrait: PointCloud) {
   const random = randomGenerator(9713);
   const parameters = new Float32Array(count * 4);
   const scatter = new Float32Array(count * 3);
+  const flow = new Float32Array(count * 4);
+  const drift = randomGenerator(6170);
   for (let i = 0; i < count; i++) {
     const x = robot.positions[i * 3];
     const y = robot.positions[i * 3 + 1];
     const z = robot.positions[i * 3 + 2];
+    flow.set([drift(), drift(), drift(), drift()], i * 4);
     parameters.set([robot.tones[i], portrait.tones[i], robot.heads[i], random()], i * 4);
     // Outward radial velocity plus seeded, three-dimensional turbulence.
     scatter.set([x * 0.55 + (random() - 0.5) * 0.95, y * 0.46 + (random() - 0.5) * 1.24, z * 0.8 + (random() - 0.5) * 1.5], i * 3);
   }
-  return { parameters, scatter };
+  return { parameters, scatter, flow };
 }

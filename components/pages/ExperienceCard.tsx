@@ -45,13 +45,14 @@ export default function ExperienceCard({
 
       {/* Timeline Node */}
       <span
+        data-experience-node
         aria-hidden="true"
         className="
           absolute -left-[5.5px] top-5
           size-3 rounded-full
           border-2 border-chart-3
           bg-background
-          transition-all duration-300
+          transition-[scale,border-color,background-color,box-shadow] duration-300
           dark:border-chart-2
           group-hover:scale-125
           group-hover:border-chart-2
@@ -62,10 +63,11 @@ export default function ExperienceCard({
 
       {/* Experience Content */}
       <div
+        data-experience-body
         className="
           relative isolate rounded-xl
           px-3 py-3 sm:px-4
-          transition-all duration-300
+          transition-colors duration-300
         "
       >
 
@@ -88,17 +90,18 @@ export default function ExperienceCard({
         />
 
         {/* Company Header */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div data-experience-company className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 
           <div className="flex items-center gap-3">
 
             {/* Company Logo */}
             <div
+              data-experience-detail
               className="
                 relative size-12 shrink-0
                 overflow-hidden rounded-lg
                 border border-border bg-card
-                transition-all duration-300
+                transition-[translate,border-color,box-shadow] duration-300
                 group-hover:-translate-y-0.5
                 group-hover:border-chart-2/50
                 group-hover:shadow-lg
@@ -121,6 +124,7 @@ export default function ExperienceCard({
             {/* Company Name and Role */}
             <div className="min-w-0">
               <h3
+                data-experience-detail
                 className="
                   text-base font-semibold
                   tracking-tight sm:text-lg
@@ -132,14 +136,14 @@ export default function ExperienceCard({
                 {experience.company}
               </h3>
 
-              <p className="mt-0.5 text-sm font-medium text-foreground sm:text-base">
+              <p data-experience-detail className="mt-0.5 text-sm font-medium text-foreground sm:text-base">
                 {experience.role}
               </p>
             </div>
           </div>
 
           {/* Duration and Location */}
-          <div className="shrink-0 pl-15 text-sm leading-relaxed sm:pl-0 sm:text-right">
+          <div data-experience-detail className="shrink-0 pl-15 text-sm leading-relaxed sm:pl-0 sm:text-right">
 
             <p className="font-medium text-chart-4 dark:text-chart-1">
               {experience.duration}

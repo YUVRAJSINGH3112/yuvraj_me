@@ -17,7 +17,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { MouseEvent } from "react";
 
-import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const journeyLinks = [
@@ -382,19 +381,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
   };
 
   return (
-    <motion.div
-      data-seo-reveal
-      initial={
-        reduceMotion
-          ? false
-          : { opacity: 0, y: 15 }
-      }
-      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: reduceMotion ? 0 : 0.35 }}
-      className="h-full min-w-0"
-    >
+    <div data-scroll-reveal className="h-full min-w-0">
       <Link
         href={item.href}
         className="
@@ -405,6 +392,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
         "
       >
         <Card
+          data-particle-card={item.type === "certificates" ? "certifications" : undefined}
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -523,7 +511,7 @@ function JourneyCard({ item }: { item: JourneyItem }) {
           </div>
         </Card>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
@@ -533,7 +521,7 @@ export default function Others() {
     <section className="my-20">
 
       {/* Section heading */}
-      <div className="mb-6">
+      <div data-scroll-reveal className="mb-6">
         <p className="leading-none text-muted-foreground">
           Beyond projects
         </p>
